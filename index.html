@@ -6,8 +6,62 @@
 <main><div class="hero"><div><span class="pill">FLEET BOOKING</span><h1><span lang="zh">规划你的用车行程</span><span lang="en">Plan your trip</span></h1><p><span lang="zh">填写行程，查看推荐车型，下载预约草稿。<br>在线提交和学校邮箱登录尚未开放。</span><span lang="en">Plan your route, check the vehicle size and download a draft. Online submission and school sign-in are not yet available.</span></p><button id="begin"><span lang="zh">填写预约草稿</span><span lang="en">Start a draft</span></button></div>
 <svg viewBox="0 0 480 276" aria-hidden="true"><defs><linearGradient id="b" x2="0" y2="1"><stop stop-color="#538dff"/><stop offset="1" stop-color="#1648c6"/></linearGradient><g id="w"><circle r="24" fill="#142c55"/><circle r="14" fill="#d9edff"/><circle r="8" fill="#6b91cc"/></g></defs>
 <circle cx="290" cy="121" r="105" fill="#f0f7ff"/><path d="M0 205h46v-65h44v34h34V92h53v110h178V81h41v86h15v-45h38v87h31v67H0" fill="#bfd9ff"/><path d="M10 210h470" stroke="#94b6ed" stroke-width="2"/><path d="M28 145Q60 39 170 69T355 46" fill="none" stroke="#6e9fea" stroke-width="3" stroke-dasharray="6 7"/><path d="M356 80s-24-24-24-41a24 24 0 0 1 48 0q0 16-24 41" fill="#2662ed"/><circle cx="356" cy="39" r="9" fill="white"/><ellipse cx="238" cy="235" rx="182" ry="10" fill="#93b5ec"/><path d="M66 215v-91q1-23 24-23h183q20 0 33 14l45 47 43 13q15 5 15 22v19H66" fill="url(#b)"/><path d="M80 156v-31q0-11 12-11h174q17 0 25 9l33 33z" fill="#173966"/><path d="M146 110v50m71-50v50m51-50v50" stroke="#4683f6" stroke-width="8"/><path d="M68 171h276M81 201h299" stroke="#74abff" stroke-width="3"/><path d="M378 180l25 6 3 10h-20z" fill="#fff"/><use href="#w" x="132" y="210"/><use href="#w" x="343" y="210"/></svg></div>
-<article><section id="editor"><h2><span lang="zh">预约草稿</span><span lang="en">Booking draft</span></h2><form id="draft" autocomplete="off"><label>用车日期 / Date<input type="date" required></label><label>出发时间 / Departure<input type="time" required></label><div class="place"><label for="origin">出发地 / Pickup</label><div><input id="origin" required maxlength="140" placeholder="城市＋地点 / Place"><button type="button" data-map="origin" aria-label="出发地高德地图搜索 / Search Pickup on Amap"><svg width="16" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg><span lang="zh">高德</span><span lang="en">Amap</span></button></div></div><div class="place"><label for="destination">目的地 / Destination</label><div><input id="destination" required maxlength="140" placeholder="城市＋地点 / Place"><button type="button" data-map="destination" aria-label="目的地高德地图搜索 / Search Destination on Amap"><svg width="16" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg><span lang="zh">高德</span><span lang="en">Amap</span></button></div></div><p class="full mapHelp"><span lang="zh">输入城市和地点，点「高德」在新窗口查找，再将详细地址复制回对应栏。仅点击时向高德发送该栏内容。</span><span lang="en">Enter a city and place, open Amap and paste the address back here. Only the selected field is sent when you click.</span></p><label>乘车人数 / Passengers<input type="number" id="num" min="1" max="9999" value="1" required></label><label>返程时间 / Return (optional)<input type="datetime-local"></label><label class="full">行程备注 / Notes<input maxlength="400"></label><button class="full"><span lang="zh">下载草稿（未提交）</span><span lang="en">Download draft (not submitted)</span></button></form><div role="status" id="status"></div></section>
+<article><section id="editor"><h2><span lang="zh">预约草稿</span><span lang="en">Booking draft</span></h2><form id="draft" autocomplete="off"><label>用车日期 / Date<input type="date" required></label><label>出发时间 / Departure<input type="time" required></label><div class="place"><label for="origin">出发地 / Pickup</label><div><input id="origin" required maxlength="140" placeholder="城市＋地点 / Place"><button type="button" data-map="origin" aria-label="出发地地址确认 / Confirm pickup address"><svg width="16" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg><span lang="zh">地址</span><span lang="en">Address</span></button></div></div><div class="place"><label for="destination">目的地 / Destination</label><div><input id="destination" required maxlength="140" placeholder="城市＋地点 / Place"><button type="button" data-map="destination" aria-label="目的地地址确认 / Confirm destination address"><svg width="16" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg><span lang="zh">地址</span><span lang="en">Address</span></button></div></div><p class="full mapHelp"><span lang="zh">点击「地址」填写或粘贴详细地址，核对后确认。网页版暂未启用高德地图。</span><span lang="en">Use Address to enter or paste a location. Amap is unavailable on this site.</span></p><label>乘车人数 / Passengers<input type="number" id="num" min="1" max="9999" value="1" required></label><label>返程时间 / Return (optional)<input type="datetime-local"></label><label class="full">行程备注 / Notes<input maxlength="400"></label><button class="full"><span lang="zh">下载草稿（未提交）</span><span lang="en">Download draft (not submitted)</span></button></form><div role="status" id="status"></div></section>
 <aside><h2><span lang="zh">推荐车型</span><span lang="en">Suggested vehicle</span></h2><div class="vehicle"><b>商务车 / MPV</b>1–6 人</div><div class="vehicle"><b>小巴 / Minibus</b>7–18 人</div><div class="vehicle"><b>大巴 / Coach</b>19+ 人</div><p id="notice"><span lang="zh">乘客人数含随行人员，不含司机。草稿只保存在你的设备上，不会发送给调度人员。请勿填写学生姓名等个人信息。</span><span lang="en">Include accompanying staff and exclude the driver. Drafts stay on your device and are not sent to dispatch. Do not enter student names or personal information.</span></p></aside></article></main>
+
+<style>dialog [hidden]{display:none!important}dialog form{display:block}dialog{border:0;border-radius:18px;width:min(94vw,540px);padding:22px;color:inherit}dialog::backdrop{background:#10274788}dialog input,dialog iframe{width:100%;border:1px solid #bdcde3;border-radius:9px;padding:10px;font-size:16px}dialog iframe{height:clamp(320px,50vh,490px);padding:0}dialog button{margin:10px 4px 0 0}dialog .soft{background:#edf3ff;color:#204691}dialog p{font-size:14px}</style>
+<dialog id="picker" aria-labelledby="where"><h2 id="where"></h2>
+<div id="mapBox"></div>
+<p id="guide"></p>
+<form id="confirmPlace"><label for="chosen">确认地址 / Address to use</label><input required maxlength="140" id="chosen">
+<button type="button" class="soft" id="pastePlace">粘贴地址 / Paste</button>
+<button type="button" class="soft" id="cancelPlace">取消 / Cancel</button>
+<button>确认使用 / Confirm</button></form></dialog>
 <script>
-const el=id=>document.getElementById(id),f=el('draft'),inputs=[...f.querySelectorAll('input')],cards=[...document.querySelectorAll('.vehicle')];el('langBtn').onclick=()=>{const en=document.body.classList.toggle('en');document.documentElement.lang=en?'en':'zh-CN';el('langBtn').textContent=en?'中文':'English'};el('begin').onclick=()=>{el('editor').scrollIntoView();inputs[0].focus()};function update(){const n=+el('num').value;cards.forEach((c,i)=>c.classList.toggle('selected',Number.isInteger(n)&&n>0&&i===(n<=6?0:n<=18?1:2)));inputs[5].setCustomValidity(inputs[5].value&&inputs[5].value<=inputs[0].value+'T'+inputs[1].value?'返程须晚于出发 / Return must be later':'');el('status').textContent=''}f.oninput=update;update();f.onsubmit=e=>{e.preventDefault();let a=document.createElement('a'),s=['用车草稿 · 未提交 / Draft only',...inputs.map(x=>x.parentElement.textContent+'  '+x.value),document.querySelector('.selected').textContent].join('\n');a.href=URL.createObjectURL(new Blob([s],{type:'text/plain;charset=utf-8'}));a.download='booking-draft.txt';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1500);el('status').textContent='草稿未提交 / Draft only, no booking sent'};
-for(const button of document.querySelectorAll('[data-map]'))button.onclick=()=>{const input=el(button.dataset.map),q=input.value.trim();if(!q){input.focus();input.setCustomValidity(document.body.classList.contains('en')?'Enter a city and place first':'请先输入城市和地点，例如常州北站');input.reportValidity();input.oninput=()=>input.setCustomValidity('');return}const url=new URL('https://uri.amap.com/search');url.searchParams.set('keyword',q);url.searchParams.set('view','map');url.searchParams.set('src','fleet-booking-home');window.open(url.href,'_blank','noopener,noreferrer')};</script></html>
+const el=id=>document.getElementById(id),f=el('draft'),inputs=[...f.querySelectorAll('input')],cards=[...document.querySelectorAll('.vehicle')];el('langBtn').onclick=()=>{const en=document.body.classList.toggle('en');document.documentElement.lang=en?'en':'zh-CN';el('langBtn').textContent=en?'中文':'English'};el('begin').onclick=()=>{el('editor').scrollIntoView();inputs[0].focus()};function update(){const n=+el('num').value;cards.forEach((c,i)=>c.classList.toggle('selected',Number.isInteger(n)&&n>0&&i===(n<=6?0:n<=18?1:2)));inputs[5].setCustomValidity(inputs[5].value&&inputs[5].value<=inputs[0].value+'T'+inputs[1].value?'返程须晚于出发 / Return must be later':'');el('status').textContent=''}f.oninput=update;update();f.onsubmit=e=>{e.preventDefault();let a=document.createElement('a'),s=['用车草稿 · 未提交 / Draft only',...inputs.map(x=>(x.labels[0]?.textContent||x.parentElement.textContent)+'  '+x.value),document.querySelector('.selected').textContent].join('\n');a.href=URL.createObjectURL(new Blob([s],{type:'text/plain;charset=utf-8'}));a.download='booking-draft.txt';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1500);el('status').textContent='草稿未提交 / Draft only, no booking sent'};
+
+const dlg=el('picker'),chosen=el('chosen'),box=el('mapBox');
+let target,frame;
+const msg=(zh,en)=>el('guide').textContent=document.body.classList.contains('en')?en:zh;
+for(const button of document.querySelectorAll('[data-map]'))button.onclick=()=>{
+ target=el(button.dataset.map);el('where').textContent=target.labels[0].textContent;
+
+ chosen.value=target.value;chosen.setCustomValidity('');
+ dlg.showModal();dlg.scrollTop=0;
+ const config=window.fleetMapConfig;
+ if(config?.key&&config?.jscode){
+ const url=new URL('https://m.amap.com/picker/');
+ url.search=new URLSearchParams({key:config.key,jscode:config.jscode,center:'119.974,31.811',zoom:'14'});
+ const child=document.createElement('iframe');child.setAttribute('sandbox','allow-scripts allow-same-origin allow-forms');child.title='高德选址 / Amap picker';
+ child.onload=()=>child.contentWindow?.postMessage('hello','https://m.amap.com');
+ child.src=url.href;frame=child;box.replaceChildren(child);
+ msg('在地图上方搜索，定位后点地图下方的具体地点，再确认使用。','Search at the top, then select a place below the map and confirm.');return
+ }
+ msg('地图未启用，请直接填写地址并确认。','Map unavailable. Enter the address here and confirm.');
+ chosen.focus()
+};
+dlg.onclose=()=>{box.replaceChildren();frame=null};
+el('cancelPlace').onclick=()=>dlg.close();
+function preview(value){
+ chosen.value=value.trim();chosen.setCustomValidity('');chosen.focus();
+ msg('核对地址后点「确认使用」','Check the address before confirming')
+}
+window.addEventListener('message',e=>{
+ if(!dlg.open||!frame||e.origin!=='https://m.amap.com'||e.source!==frame.contentWindow)return;
+ const data=e.data;if(!data||typeof data!=='object')return;
+ const value=[data.name,data.address].filter(x=>typeof x==='string'&&x.trim()).join(' ');
+ if(value)preview(value)
+});
+el('pastePlace').onclick=async()=>{
+ const field=target;
+ try{const value=await navigator.clipboard.readText();if(!dlg.open||field!==target)return;if(!value.trim())throw Error();preview(value)}
+ catch{chosen.focus();msg('请在确认地址栏长按粘贴或按 Ctrl+V','Paste into the address field manually')}
+};
+chosen.oninput=()=>chosen.setCustomValidity('');
+el('confirmPlace').onsubmit=e=>{
+ e.preventDefault();const value=chosen.value.trim();
+ if(!value||value.length>140){chosen.setCustomValidity('请输入 1–140 个字符 / Use 1–140 characters');chosen.reportValidity();return}
+ target.value=value;target.dispatchEvent(new Event('input',{bubbles:true}));dlg.close();target.focus()
+};
+</script></html>
+
